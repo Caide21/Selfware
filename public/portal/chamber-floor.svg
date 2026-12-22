@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1440" height="350" viewBox="0 0 1440 350" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Circular chamber floor">
+<mask id="stroke0_0_29" fill="white">
+<path d="M1350 115C1350 175.751 1067.94 225 720 225C372.061 225 90 175.751 90 115C90 54.2487 372.061 5 720 5C1067.94 5 1350 54.2487 1350 115Z"/>
+</mask>
+<ellipse id="Ellipse" opacity="0.25" cx="720" cy="115" rx="630" ry="110" stroke-width="2" stroke="#7C3AED" mask="url(#stroke0_0_29)"/>
+<mask id="stroke1_0_29" fill="white">
+<path d="M1240 110C1240 154.183 1007.19 190 720 190C432.812 190 200 154.183 200 110C200 65.8172 432.812 30 720 30C1007.19 30 1240 65.8172 1240 110Z"/>
+</mask>
+<ellipse id="Ellipse_2" opacity="0.18" cx="720" cy="110" rx="520" ry="80" stroke-width="2" stroke="#7C3AED" mask="url(#stroke1_0_29)"/>
+</g>
+</svg>

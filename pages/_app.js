@@ -34,7 +34,7 @@ export default function App({ Component, pageProps }) {
   const enablePsytrip = Component.psytrip ?? false;
 
   return (
-    <PageShell showCorridorSpine={showCorridorSpine} psytrip={enablePsytrip}>
+    <PageShell showCorridorSpine={showCorridorSpine} psytrip={enablePsytrip} portfolio={Component.portfolio ?? false} immersive={Component.immersive ?? false}>
       <Head>
         <meta name="theme-color" content="#FFFFFF" />
       </Head>
