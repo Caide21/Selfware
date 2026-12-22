@@ -26,7 +26,7 @@ export function usePageHeading(heading) {
   }, [heading, setHeading]);
 }
 
-function PageShellInner({ children, initialHeading = null, showCorridorSpine = true, psytrip = false }) {
+function PageShellInner({ children, initialHeading = null, showCorridorSpine = true, psytrip = false, portfolio = false, immersive = false }) {
   const router = useRouter();
   const { pathname } = router;
   const isIdle = useIdle(8000);
@@ -115,20 +115,20 @@ function PageShellInner({ children, initialHeading = null, showCorridorSpine = t
   return (
     <PageShellContext.Provider value={contextValue}>
       <PrismThemeProvider>
-        <div data-theme-color={themeColor} className="min-h-screen bg-prism-app text-text transition-colors">
+        <div data-theme-color={themeColor} className={`min-h-screen bg-prism-app text-text transition-colors${portfolio ? ' portfolio-page' : ''}`}>
           <PsytripField />
           <PhaseShiftLayer isIdle={isIdle} />
-          <ShellControls />
+          <ShellControls portfolio={portfolio} immersive={immersive} />
 
           <main
             className={[
               showCorridorSpine ? 'corridor' : '',
-              'relative min-h-screen pt-28 pb-24 px-6 sm:px-10',
+              immersive ? 'relative min-h-screen pt-24 overflow-hidden' : 'relative min-h-screen pt-28 pb-24 px-6 sm:px-10',
             ]
               .filter(Boolean)
               .join(' ')}
           >
-            <div className="mx-auto w-full max-w-7xl space-y-12">
+            <div className={immersive ? 'w-full' : 'mx-auto w-full max-w-7xl space-y-12'}>
               {heading ? (
                 <PageHeading
                   emoji={heading.emoji}
@@ -145,10 +145,10 @@ function PageShellInner({ children, initialHeading = null, showCorridorSpine = t
   );
 }
 
-export default function PageShell({ children, heading = null, showCorridorSpine = true, psytrip = false }) {
+export default function PageShell({ children, heading = null, showCorridorSpine = true, psytrip = false, portfolio = false, immersive = false }) {
   return (
     <ThemeProvider>
-      <PageShellInner initialHeading={heading} showCorridorSpine={showCorridorSpine} psytrip={psytrip}>
+      <PageShellInner initialHeading={heading} showCorridorSpine={showCorridorSpine} psytrip={psytrip} portfolio={portfolio} immersive={immersive}>
         {children}
       </PageShellInner>
     </ThemeProvider>

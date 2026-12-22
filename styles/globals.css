@@ -19,6 +19,12 @@ body {
   height: 100%;
 }
 
+@media print {
+  .portfolio-shell-controls { display: none !important; }
+  .portfolio-page { background: white !important; }
+  .portfolio-page main { padding: 0 !important; }
+}
+
 .corridor {
   position: relative;
 }
